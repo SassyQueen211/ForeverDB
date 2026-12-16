@@ -1,0 +1,6 @@
+raw/
+__pycache__/
+backup_*/
+backups/
+new_dl/
+*.log

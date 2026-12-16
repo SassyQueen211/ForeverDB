@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forever Codex</title>
+  <meta name="description" content="Unofficial fan database for World of Warcraft: Forever: search items, NPCs, quests, spells, maps, dungeons and talents.">
+  <meta name="theme-color" content="#121110">
+  <meta property="og:site_name" content="Forever Codex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Forever Codex: a WoW: Forever database">
+  <meta property="og:description" content="Search every item, NPC, quest, spell, zone and dungeon in World of Warcraft: Forever, with maps, loot tables and a talent calculator.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3l13 17-13 17L7 20z' fill='%233a7bd5' stroke='%23e8c66a' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/metamorphous-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261203a">
+  <script src="config.js?v=20261203a"></script>
+</head>
+<body>
+  <!-- Shared icons and ornaments (original artwork) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#e2b453"/><stop offset="1" stop-color="#7a5a1e"/>
+      </linearGradient>
+      <linearGradient id="g-gem" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#b8ecff"/><stop offset=".5" stop-color="#3a8ae0"/><stop offset="1" stop-color="#16257a"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-emblem" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18.2" fill="none" stroke="url(#g-gold)" stroke-width="2"/>
+      <circle cx="20" cy="20" r="15" fill="#0d0b08" stroke="#5c4620"/>
+      <path d="M20 1.5v4M20 34.5v4M1.5 20h4M34.5 20h4" stroke="url(#g-gold)" stroke-width="2"/>
+      <path d="M20 7.5l8.5 12.5L20 32.5 11.5 20z" fill="url(#g-gem)" stroke="#e8c66a" stroke-width=".8"/>
+      <path d="M20 7.5l8.5 12.5H20z" fill="#fff" opacity=".28"/>
+      <path d="M20 32.5L11.5 20H20z" fill="#000" opacity=".3"/>
+    </symbol>
+    <symbol id="i-gem" viewBox="0 0 20 20">
+      <path d="M10 2l6 8-6 8-6-8z" fill="url(#g-gem)" stroke="#e8c66a" stroke-width="1"/>
+      <path d="M10 2l6 8h-6z" fill="#fff" opacity=".3"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H21v6.5L10.5 20 4 13.5z"/><path d="M7.5 16.5l-4 4M5 12l7 7"/></g></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6"/><path d="M8 4a2 2 0 0 0-2 2v12a2 2 0 0 1-4 0v-2h4"/><path d="M10 9h6M10 12h6M10 15h4"/></g></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c.8 3.4 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.3 1-3.8 2.2-5 .1 2.2 1.1 3.3 2.3 3.3-.3-3.4-.8-6.1 1-9.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol>
+    <symbol id="i-gate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 21V10a8 8 0 0 1 16 0v11"/><path d="M8 21v-9a4 4 0 0 1 8 0v9M2.5 21h19"/></g></symbol>
+    <symbol id="i-skull" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a8 8 0 0 0-5 14.2V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.8A8 8 0 0 0 12 3z"/><circle cx="9" cy="11.5" r="1.8"/><circle cx="15" cy="11.5" r="1.8"/><path d="M10 21v-2.5M14 21v-2.5"/></g></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5L18 3h3v3l-3.5 8.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></g></symbol>
+    <symbol id="i-npc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.8"/><path d="M4.5 21c.6-4.3 3.7-7 7.5-7s6.9 2.7 7.5 7"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></g></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 6.5v5M12 11.5l-5 5M12 11.5l5 5"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="11.5" r="1.6"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/></g></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-top">
+      <a class="brand" href="#/" aria-label="Forever Codex home">
+        <svg class="brand-emblem" aria-hidden="true"><use href="#i-emblem"/></svg>
+        <span class="brand-text"><span id="site-name">Forever Codex</span><small data-i18n>A WoW: Forever fan database</small></span>
+      </a>
+      <label class="lang-switch"><svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <select id="lang-select" aria-label="Language" data-i18n-aria></select>
+      </label>
+      <form class="header-search" id="header-search" role="search">
+        <svg class="search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="header-q" placeholder="Search the codex…" aria-label="Search" data-i18n-placeholder data-i18n-aria autocomplete="off"
+          role="combobox" aria-expanded="false" aria-controls="header-suggest" aria-autocomplete="list">
+        <ul class="suggest header-suggest" id="header-suggest" role="listbox" hidden></ul>
+      </form>
+    </div>
+    <nav class="nav" id="nav" aria-label="Main" data-i18n-aria>
+      <div class="wrap nav-inner">
+        <a href="#/items" data-nav="items" data-i18n><svg aria-hidden="true"><use href="#i-sword"/></svg>Items</a>
+        <a href="#/npcs" data-nav="npcs" data-i18n><svg aria-hidden="true"><use href="#i-npc"/></svg>NPCs</a>
+        <a href="#/quests" data-nav="quests" data-i18n><svg aria-hidden="true"><use href="#i-scroll"/></svg>Quests</a>
+        <a href="#/maps" data-nav="maps" data-i18n><svg aria-hidden="true"><use href="#i-map"/></svg>Maps</a>
+        <div class="nav-group" data-group="db">
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-db" data-i18n><svg aria-hidden="true"><use href="#i-gem"/></svg>More<span class="caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu" id="menu-db" hidden>
+            <a href="#/spells" data-nav="spells" data-i18n><svg aria-hidden="true"><use href="#i-flame"/></svg>Spells</a>
+            <a href="#/itemsets" data-nav="itemsets" data-i18n><svg aria-hidden="true"><use href="#i-sword"/></svg>Item Sets</a>
+            <a href="#/professions" data-nav="professions" data-i18n><svg aria-hidden="true"><use href="#i-flame"/></svg>Professions</a>
+            <a href="#/factions" data-nav="factions" data-i18n><svg aria-hidden="true"><use href="#i-gem"/></svg>Factions</a>
+          </div>
+        </div>
+        <div class="nav-group" data-group="tools">
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="menu-tools" data-i18n><svg aria-hidden="true"><use href="#i-tree"/></svg>Tools<span class="caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu" id="menu-tools" hidden>
+            <a href="#/talents" data-nav="talents" data-i18n><svg aria-hidden="true"><use href="#i-tree"/></svg>Talent Calculator</a>
+            <a href="#/planner" data-nav="planner" data-i18n><svg aria-hidden="true"><use href="#i-sword"/></svg>Gear Planner</a>
+            <a href="#/lootfinder" data-nav="lootfinder" data-i18n><svg aria-hidden="true"><use href="#i-gate"/></svg>Loot Finder</a>
+            <a href="#/whatsnew" data-nav="whatsnew" data-i18n><svg aria-hidden="true"><use href="#i-gem"/></svg>What's New in Forever</a>
+            <a href="#/patches" data-nav="patches" data-i18n><svg aria-hidden="true"><use href="#i-scroll"/></svg>Patch Tracker</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div id="banner"></div>
+  <main class="wrap" id="app" tabindex="-1">
+    <div class="skeleton" aria-label="Loading" data-i18n-aria><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-block"></div></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="divider" aria-hidden="true"><svg><use href="#i-gem"/></svg></div>
+      <nav class="footer-nav" aria-label="Footer" data-i18n-aria>
+        <a href="#/items" data-i18n>Items</a><a href="#/npcs" data-i18n>NPCs</a><a href="#/quests" data-i18n>Quests</a><a href="#/spells" data-i18n>Spells</a><a href="#/maps" data-i18n>Maps</a>
+        <a href="#/itemsets" data-i18n>Item Sets</a><a href="#/professions" data-i18n>Professions</a><a href="#/factions" data-i18n>Factions</a>
+        <a href="#/talents" data-i18n>Talent Calculator</a><a href="#/planner" data-i18n>Gear Planner</a><a href="#/lootfinder" data-i18n>Loot Finder</a>
+        <a href="#/whatsnew" data-i18n>What's New</a><a href="#/patches" data-i18n>Patch Tracker</a>
+      </nav>
+      <p id="data-info" class="muted small"></p>
+      <p class="muted small" data-i18n>Unofficial fan site. Not affiliated with or endorsed by Blizzard Entertainment.
+        World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc.
+        Game data &copy; Blizzard Entertainment.</p>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script type="module" src="js/app.js?v=20261203a"></script>
+</body>
+</html>
