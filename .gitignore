@@ -4,3 +4,6 @@ backup_*/
 backups/
 new_dl/
 *.log
+# link-preview pages: generated when the site is published
+site/s/
+site/data/share.json

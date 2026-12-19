@@ -25,7 +25,7 @@ forever-db/
     fetch_locale.py       ← translated client tables (raw/<locale>/)
     fetch_quest_text.py   ← translated quest story text from AzerothCore (raw/azerothcore/)
     import_locale.py      ← translated website data (site/data/<lang>/)
-    build_share_pages.py  ← optional link-preview pages for Discord etc.
+    build_share_pages.py  ← link-preview pages for Discord etc. (run when publishing)
     datastamp.py          ← helper: tells browsers the data changed
   raw/               ← downloaded game-data CSVs (not committed)
 ```
@@ -45,7 +45,7 @@ Then open http://localhost:8765. Opening `index.html` by double-clicking it won'
 
 ## Updating the data for a new game patch
 
-The site's data comes from the WoW: Forever game client (wago.tools product **`wowf`**). It was last imported from build **1.60.1.71091**. To update after a patch:
+The site's data comes from the WoW: Forever game client (wago.tools product **`wowf`**). It was last imported from build **1.60.1.71427**. To update after a patch:
 
 1. Find the newest `wowf` build number, then download every table into `raw/` as CSV. This snippet does both (run it in a terminal from the project folder):
 
@@ -83,7 +83,7 @@ The site's data comes from the WoW: Forever game client (wago.tools product **`w
      python tools/import_db2.py --build 1.60.1.xxxxx --locale $l  # items, spells, talents
      python tools/import_locale.py $l                             # everything else
    done
-   python tools/build_share_pages.py --base-url https://your.site/   # optional, see "Sharing"
+   python tools/build_share_pages.py                             # optional, to try "Copy link" locally
    ```
 
    `import_db2.py` lists which tables it loaded and which were missing, and how many spell-text tokens it couldn't fill in. It only replaces its own folders in `site/data`, so the other importers' output is kept.
@@ -208,9 +208,10 @@ The earlier build was imported with today's hotfix data, so its item changes onl
 
 Every detail page has a ☆ Favourite button and a Copy link button. Favourites and recently viewed pages are stored in the browser and appear under the search box on the start page.
 
-Chat apps like Discord can't see anything after the `#` in a link, so they show a generic card. To get a proper preview per page, run `python tools/build_share_pages.py --base-url https://your.site/` and set `siteUrl` in `site/config.js`.
+Chat apps like Discord can't see anything after the `#` in a link, so they show a generic card. To get a proper preview per page, run `python tools/build_share_pages.py --base-url https://your.site/` where the site is published. Set `siteUrl` in `site/config.js` only if "Copy link" should use a different address from the one visitors are on.
 
-- **What it writes:** about 40,000 tiny pages in `site/s/`, each holding one page's title, description and icon, and redirecting to the real page.
+- **What it writes:** about 35,000 tiny pages in `site/s/`, each holding one page's title, description and picture, and redirecting to the real page. Items show their stats and icon, maps show the map, and NPCs and quests show `site/img/preview.png`. The map and fallback pictures need `--base-url`.
+- **Not in Git:** `site/s/` and `site/data/share.json` are generated, so there's nothing to back up.
 - **How it's used:** once those pages exist, Copy link hands out their addresses.
 - **To turn it off:** delete `site/s/` and `site/data/share.json`.
 
@@ -338,10 +339,17 @@ Build links look like `#/talents/warrior/05032-30500-0000501`. Each digit is one
 
 ## Publishing
 
-Publish only the `site/` folder. Any static host works:
+Publish only the `site/` folder, after generating the link previews.
 
-- **GitHub Pages**: push the repo, then in Settings → Pages deploy from the `site` folder (or use a Pages workflow).
-- **Netlify / Cloudflare Pages**: set the publish directory to `site`, with no build command.
+**GitHub Pages:** `.github/workflows/pages.yml` does both on every push to `main`. Turn it on once under Settings → Pages → Source: **GitHub Actions**. On the free plan the repository has to be public.
+
+**Your own server** (such as a VPS): after each update, run this on the server, then serve `site/` with a web server such as Caddy or nginx (not `tools/serve.py`):
+
+```bash
+python3 tools/build_share_pages.py --base-url https://your.site/
+```
+
+The script also updates `dataVersion` in `site/data/meta.json`. If the server's copy is a Git checkout, run `git checkout site/data/meta.json` before the next `git pull`.
 
 The full spell table can run to tens of megabytes across many small files. That's fine for these hosts, and visitors only download the parts they look at.
 
